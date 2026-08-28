@@ -7,49 +7,19 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.sk89q</groupId>
   <artifactId>worldguard</artifactId>
-  <version>5.2.5</version>
+  <version>5.3.0</version>
   <name>WorldGuard</name>
   <description>WorldGuard protects your Minecraft servers</description>
 
-  <scm>
-    <connection>scm:git:git://github.com/sk89q/worldguard.git</connection>
-    <url>https://github.com/sk89q/worldguard</url>
-    <developerConnection>scm:git:git@github.com:sk89q/worldguard.git</developerConnection>
-  </scm>
+  <properties>
+    <java.version>25</java.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
 
   <repositories>
-    <!-- Repository for other dependencies of SK's -->
-<!--    <repository>-->
-<!--      <id>sk89q-mvn2</id>-->
-<!--      <url>http://mvn2.sk89q.com/repo</url>-->
-<!--    </repository>-->
-<!--    &lt;!&ndash; Repository for Bukkit &ndash;&gt;-->
-<!--    <repository>-->
-<!--      <id>bukkit-repo</id>-->
-<!--      <url>http://repo.bukkit.org/artifactory/repo</url>-->
-<!--    </repository>-->
-
-    <!-- Repository for resolving release dependencies -->
     <repository>
-      <id>johnymuffin-nexus-releases</id>
+      <id>johnymuffin-nexus</id>
       <url>https://repository.johnymuffin.com/repository/maven-public/</url>
-      <releases>
-        <enabled>true</enabled>
-      </releases>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </repository>
-    <!-- Repository for resolving snapshot dependencies -->
-    <repository>
-      <id>johnymuffin-nexus-snapshots</id>
-      <url>https://repository.johnymuffin.com/repository/maven-snapshots/</url>
-      <releases>
-        <enabled>false</enabled>
-      </releases>
-      <snapshots>
-        <enabled>true</enabled>
-      </snapshots>
     </repository>
   </repositories>
 
@@ -63,9 +33,9 @@
     
     <!-- Bukkit -->
     <dependency>
-      <groupId>com.legacyminecraft.poseidon</groupId>
-      <artifactId>poseidon-craftbukkit</artifactId>
-      <version>1.1.8</version>
+      <groupId>com.legacyminecraft</groupId>
+      <artifactId>poseidon-api</artifactId>
+      <version>2.0.0-SNAPSHOT</version>
     </dependency>
     
     <!-- Additional libraries -->
@@ -95,6 +65,7 @@
   </dependencies>
 
   <build>
+    <defaultGoal>clean package</defaultGoal>
     <sourceDirectory>${basedir}/src/main/java</sourceDirectory>
 
     <!-- Resources -->
@@ -124,10 +95,10 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.8.1</version>
+        <version>3.15.0</version>
         <configuration>
-          <source>1.8</source>
-          <target>1.8</target>
+          <release>${java.version}</release>
+          <encoding>${project.build.sourceEncoding}</encoding>
         </configuration>
       </plugin>
 

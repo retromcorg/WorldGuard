@@ -23,7 +23,7 @@ import static com.sk89q.worldguard.bukkit.BukkitUtil.toVector;
 import java.util.Set;
 import java.util.logging.Logger;
 
-import com.legacyminecraft.poseidon.event.PlayerDeathEvent;
+import com.legacyminecraft.poseidon.event.entity.PlayerDeathEvent;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -113,8 +113,8 @@ public class WorldGuardEntityListener extends EntityListener {
         registerEvent("PAINTING_BREAK", Priority.High);
         registerEvent("PAINTING_PLACE", Priority.High);
         registerEvent("ENTITY_REGAIN_HEALTH", Priority.High);
-        registerEvent("ENDERMAN_PICKUP", Priority.High);
-        registerEvent("ENDERMAN_PLACE", Priority.High);
+//        registerEvent("ENDERMAN_PICKUP", Priority.High);
+//        registerEvent("ENDERMAN_PLACE", Priority.High);
         registerEvent("ENTITY_DEATH", Priority.High);
     }
 
